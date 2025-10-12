@@ -391,12 +391,7 @@ export default class Innertube {
   async getChannel(id: string): Promise<Channel> {
     throwIfMissing({ id });
     const browse_endpoint = new NavigationEndpoint({ browseEndpoint: { browseId: id } });
-    let response = await browse_endpoint.call<IBrowseResponse>(this.#session.actions, { parse: true });
-
-    if (response.on_response_received_actions?.[0].is(NavigateAction)) {
-      response = await response.on_response_received_actions[0].endpoint.call<IBrowseResponse>(this.#session.actions, { parse: true });
-    }
-
+    const response = await browse_endpoint.call(this.#session.actions, { parse: true });
     return new Channel(this.actions, response, true);
   }
 
